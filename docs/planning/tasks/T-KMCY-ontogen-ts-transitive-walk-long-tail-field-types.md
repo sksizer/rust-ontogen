@@ -1,19 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-KMCY
-schema_version: '3'
 state: closed/done
-created: '2026-05-23'
-impact: medium
-complexity: medium
+created: 2026-05-23
+last_reviewed: 2026-05-24
+related:
+- T-ATDR-ontogen-ts-entity-field-type-closure
 tags:
 - long-tail-walker
 - ontogen-ts
 - pumice-follow-up
-related:
-- T-ATDR-ontogen-ts-entity-field-type-closure
+impact: medium
+complexity: medium
 autonomy: supervised
-last_reviewed: '2026-05-24'
 completion_note: |
   Shipped via #74 (merge 6c3db20, 2026-05-24). Deviated from the
   proposed call-site fixed-point loop: fixed the dependency graph in
@@ -61,13 +61,13 @@ End state: emitting `RestoreCandidate` also emits `BackupManifest`; emitting `Th
 4. **Verify against iron-log.** `cargo build` in `examples/iron-log/src-tauri/` must produce byte-identical generated TS (iron-log's long-tail closure is shallow — no transitive references that aren't already covered).
 5. **Verify against Pumice.** Once landed and a new alpha tag is cut, sksizer/pumice#225 follow-up: remove `append_ontogen_compat_stubs` from `pumice/src-tauri/build.rs`, confirm `BackupManifest` and `ThemePreference` are now emitted by ontogen-ts, and confirm `pnpm typecheck` is clean without the stubs.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `src/clients/generators/ts_bindings.rs` | modify | extend the root-set derivation to fixed-point over transitive long-tail field-type references. |
-| `crates/ontogen-ts/src/` | modify | if the fixed-point loop is cleaner inside ontogen-ts, expose the harvester there and iterate within `emit`. |
-| `tests/` | modify | add a fixture: a long-tail type whose field references ANOTHER long-tail type defined only in the pool; assert both are emitted with full bodies. |
+| Area | Note |
+|---|---|
+| `src/clients/generators/ts_bindings.rs` | extend the root-set derivation to fixed-point over transitive long-tail field-type references. |
+| `crates/ontogen-ts/src/` | if the fixed-point loop is cleaner inside ontogen-ts, expose the harvester there and iterate within `emit`. |
+| `tests/` | add a fixture: a long-tail type whose field references ANOTHER long-tail type defined only in the pool; assert both are emitted with full bodies. |
 
 ## Acceptance criteria
 

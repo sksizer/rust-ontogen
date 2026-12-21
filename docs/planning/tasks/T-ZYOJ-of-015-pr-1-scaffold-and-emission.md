@@ -1,15 +1,18 @@
 ---
 type: task
+schema_version: '9'
 id: T-ZYOJ
-schema_version: '2'
 state: closed/done
 created: 2026-05-15
 last_reviewed: 2026-05-19
-completion_note: "Shipped in #55 (merge 13c2fcd, 2026-05-15). Commits 9ddfbc7 + 0633746 + 26d6c81 + 1e4abe2 — scaffold + per-type emission for AC-1/2/3."
+related:
+- T-TS62-of-015-productionize-typescript-generation
+tags:
+- ontogen-ts
+- ts-pipeline
 impact: high
 complexity: medium
-tags: [ontogen-ts, ts-pipeline]
-related: [T-TS62-of-015-productionize-typescript-generation]
+completion_note: 'Shipped in #55 (merge 13c2fcd, 2026-05-15). Commits 9ddfbc7 + 0633746 + 26d6c81 + 1e4abe2 — scaffold + per-type emission for AC-1/2/3.'
 ---
 # OF-015 PR 1 — Scaffold `crates/ontogen-ts/` + per-type emission
 
@@ -86,13 +89,15 @@ Three commits inside the worktree, in order:
 
 Each commit is self-contained: builds clean, `just full-check` passes, tests pass.
 
-## Files to touch
+## Areas
 
-- **`crates/ontogen-ts/Cargo.toml`** (new) — package metadata, `syn`/`quote` deps.
-- **`crates/ontogen-ts/src/lib.rs`** (new) — public API types + module wiring.
-- **`crates/ontogen-ts/src/emit.rs`** (new) — `emit_type`, `emit_struct`, `emit_enum`. Unit tests inline (`#[cfg(test)] mod tests`).
-- **`crates/ontogen-ts/src/types.rs`** (new) — `TypePath`, `EmitConfig`, `EmitError`, `BigIntBehavior`, `RenameAll`.
-- **`Cargo.toml`** (root) — add `"crates/ontogen-ts"` to `workspace.members`.
+| Area | Note |
+|---|---|
+| `**`crates/ontogen-ts/Cargo.toml`**` | package metadata, `syn`/`quote` deps. |
+| `**`crates/ontogen-ts/src/lib.rs`**` | public API types + module wiring. |
+| `**`crates/ontogen-ts/src/emit.rs`**` | `emit_type`, `emit_struct`, `emit_enum`. Unit tests inline (`#[cfg(test)] mod tests`). |
+| `**`crates/ontogen-ts/src/types.rs`**` | `TypePath`, `EmitConfig`, `EmitError`, `BigIntBehavior`, `RenameAll`. |
+| `**`Cargo.toml`**` | add `"crates/ontogen-ts"` to `workspace.members`. |
 
 ## Out of scope (for this PR — these land in PRs 2-8)
 

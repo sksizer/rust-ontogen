@@ -1,19 +1,20 @@
 ---
 type: task
+schema_version: '9'
 id: T-HJSV
-schema_version: '3'
 state: planning/backlog
-created: '2026-09-07'
-last_reviewed: '2026-09-20'
-impact: low
-complexity: large
+created: 2026-09-07
+last_reviewed: 2026-09-20
+related:
+- T-WVK1-docs-stage-data-model-reference-and-json-schema
 tags:
 - schema
 - persistence
 - seaorm
-related:
-- T-WVK1-docs-stage-data-model-reference-and-json-schema
+impact: low
+complexity: large
 relevance_note: No implementation started. Spec ported from the dev monorepo, where it was authored as T-SKHA.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Bytes, timestamp, date and JSON columns, defaults, and declared indexes
 
@@ -97,7 +98,7 @@ so a migration can loop over them instead of hand-writing SQL.
    composite unique index; `tests/ts_entity_field_type_closure.rs` covers the TS
    mapping.
 
-## Files to touch
+## Areas
 
 `crates/ontogen-core/src/model.rs`, `crates/ontogen-core/src/ir.rs`,
 `src/schema/parse.rs`, `src/persistence/seaorm/gen_entity.rs`,

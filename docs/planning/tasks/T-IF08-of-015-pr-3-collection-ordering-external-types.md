@@ -1,15 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-IF08
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-19
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-VNCV-of-015-pr-2-serde-rename-engine
+tags:
+- ontogen-ts
+- ts-pipeline
 impact: high
 complexity: medium
-tags: [ontogen-ts, ts-pipeline]
-related: [T-TS62-of-015-productionize-typescript-generation, T-VNCV-of-015-pr-2-serde-rename-engine]
-completion_note: "Shipped in #62 (merge 4886d2e, 2026-05-19). Commit 1fda7be — type collection + use-resolution + external-types + topological ordering covering AC-5/6/7."
+completion_note: 'Shipped in #62 (merge 4886d2e, 2026-05-19). Commit 1fda7be — type collection + use-resolution + external-types + topological ordering covering AC-5/6/7.'
 ---
 # OF-015 PR 3 — Type collection, topological ordering, use-resolution, external-types
 
@@ -53,15 +57,17 @@ Four commits inside the worktree:
 
 Each commit builds clean and `just full-check` passes.
 
-## Files to touch
+## Areas
 
-- `crates/ontogen-ts/src/pool.rs` (new) — pool walker.
-- `crates/ontogen-ts/src/resolve.rs` (new) — use-resolution + canonicalization.
-- `crates/ontogen-ts/src/external.rs` (new) — external-types defaults + override merge.
-- `crates/ontogen-ts/src/order.rs` (new) — dependency graph + Kahn's algorithm.
-- `crates/ontogen-ts/src/lib.rs` (modify) — register the new modules.
-- `crates/ontogen-ts/src/types.rs` (modify) — `TypePath` helpers if needed (e.g. `strip_generic_args`).
-- `crates/ontogen-ts/Cargo.toml` (modify) — add `walkdir` (or std `read_dir` recursion); `tempfile` to `[dev-dependencies]` for fixture tests.
+| Area | Note |
+|---|---|
+| `crates/ontogen-ts/src/pool.rs` | pool walker. |
+| `crates/ontogen-ts/src/resolve.rs` | use-resolution + canonicalization. |
+| `crates/ontogen-ts/src/external.rs` | external-types defaults + override merge. |
+| `crates/ontogen-ts/src/order.rs` | dependency graph + Kahn's algorithm. |
+| `crates/ontogen-ts/src/lib.rs` | register the new modules. |
+| `crates/ontogen-ts/src/types.rs` | `TypePath` helpers if needed (e.g. `strip_generic_args`). |
+| `crates/ontogen-ts/Cargo.toml` | add `walkdir` (or std `read_dir` recursion); `tempfile` to `[dev-dependencies]` for fixture tests. |
 
 ## Acceptance criteria
 

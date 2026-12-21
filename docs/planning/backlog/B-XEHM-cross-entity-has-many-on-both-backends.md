@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-XEHM
+last_reviewed: 2026-10-04
 tags:
 - store
 - relations
 - has-many
 - parity
-last_reviewed: '2026-10-04'
 ---
 
 # Support cross-entity has_many on both store backends

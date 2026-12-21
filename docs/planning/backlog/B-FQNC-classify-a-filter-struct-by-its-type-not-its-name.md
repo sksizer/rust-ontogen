@@ -1,12 +1,12 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-FQNC
+last_reviewed: 2026-10-04
 tags:
 - servers
 - clients
 - filters
-last_reviewed: '2026-10-04'
 ---
 
 # Classify a list's filter struct by its type, not its name

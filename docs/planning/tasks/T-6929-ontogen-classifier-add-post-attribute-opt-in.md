@@ -1,19 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-6929
-schema_version: '3'
 state: closed/done
-created: '2026-05-24'
-impact: medium
-complexity: small
+created: 2026-05-24
+last_reviewed: 2026-05-24
+related: []
 tags:
 - attribute-opt-in
 - http-method
 - ontogen-classifier
 - pumice-follow-up
-related: []
+impact: medium
+complexity: small
 autonomy: supervised
-last_reviewed: '2026-05-24'
 completion_note: |
   Shipped via #77 (merge 1881f50, 2026-05-24). Initial implementation
   used `force_post: bool` and a top-level `#[ontogen::post]`; in response
@@ -76,16 +76,16 @@ End state: Pumice annotates `pause`, `resume`, `reset`, `cancel`, `end`, `skip_b
 7. **Tests.** Three unit tests cover the new path: parser-stamps-the-field, end-to-end HTTP-route-emission, and bare `#[post]`-form-still-accepted. Plus the orthogonal `test_force_method_post_overrides_classifier` covering the classifier short-circuit logic directly.
 8. **Document** the attribute under `site/src/content/docs/cookbook/custom-api-endpoints.mdx`. Cite the canonical `#[ontogen::http::post]` form, the bare-import alternative, and explain the namespace separation rationale.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `crates/ontogen-macros/src/lib.rs` | modify | add the `#[proc_macro_attribute] pub fn post(...)` no-op macro. |
-| `src/lib.rs` | modify | wrap the re-exported `post` in `pub mod http { pub use ontogen_macros::post; }`; leave routing-shape-agnostic attrs (`OntologyEntity`, `ontogen`, `stateless`) at the top level. |
-| `src/servers/parse.rs` | modify | add `ForcedMethod` enum; add `force_method: Option<ForcedMethod>` field on `ApiFn`; add `parse_force_method()` that matches on final path segment and returns `Some(ForcedMethod::Post)` for `post`. |
-| `src/servers/classify.rs` | modify | match on `func.force_method` at the entry point of `classify_op`; return `OpKind::CustomPost` early for `Some(ForcedMethod::Post)`. |
-| `src/servers/tests.rs` | modify | new tests cover parser-stamps-field, end-to-end HTTP emission, and bare `#[post]` form. Existing fixtures updated to use `force_method: None` (default). |
-| `site/src/content/docs/cookbook/custom-api-endpoints.mdx` | modify | document `#[ontogen::http::post]` (canonical form) and the bare-import variant alongside the namespace-rationale prose. |
+| Area | Note |
+|---|---|
+| `crates/ontogen-macros/src/lib.rs` | add the `#[proc_macro_attribute] pub fn post(...)` no-op macro. |
+| `src/lib.rs` | wrap the re-exported `post` in `pub mod http { pub use ontogen_macros::post; }`; leave routing-shape-agnostic attrs (`OntologyEntity`, `ontogen`, `stateless`) at the top level. |
+| `src/servers/parse.rs` | add `ForcedMethod` enum; add `force_method: Option<ForcedMethod>` field on `ApiFn`; add `parse_force_method()` that matches on final path segment and returns `Some(ForcedMethod::Post)` for `post`. |
+| `src/servers/classify.rs` | match on `func.force_method` at the entry point of `classify_op`; return `OpKind::CustomPost` early for `Some(ForcedMethod::Post)`. |
+| `src/servers/tests.rs` | new tests cover parser-stamps-field, end-to-end HTTP emission, and bare `#[post]` form. Existing fixtures updated to use `force_method: None` (default). |
+| `site/src/content/docs/cookbook/custom-api-endpoints.mdx` | document `#[ontogen::http::post]` (canonical form) and the bare-import variant alongside the namespace-rationale prose. |
 
 ## Acceptance criteria
 

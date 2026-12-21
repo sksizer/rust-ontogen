@@ -1,12 +1,12 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-FQRS
+last_reviewed: 2026-10-04
 tags:
 - servers
 - api
 - filters
-last_reviewed: '2026-10-04'
 ---
 
 # Resolve a list's filter struct from the module that declares it

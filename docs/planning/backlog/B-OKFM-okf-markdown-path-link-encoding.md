@@ -1,11 +1,11 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-OKFM
+last_reviewed: 2026-10-03
 tags:
 - markdown
 - okf
-last_reviewed: '2026-10-03'
 ---
 
 # LinkEncoding::MarkdownPath: render relations as bundle-relative markdown links

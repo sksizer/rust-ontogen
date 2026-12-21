@@ -1,20 +1,21 @@
 ---
 type: task
+schema_version: '9'
 id: T-59SE
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: medium
-complexity: medium
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-4ULS-schema-enums-labels-and-id-type
 tags:
 - admin-layer
 - packaging
 - dx
-related:
-- T-4ULS-schema-enums-labels-and-id-type
+impact: medium
+complexity: medium
 completion_note: |
   Shipped via #157 (registry path option, merged 2026-09-19) and #158 (relation pickers, enum-select guard, detail-link hook, admin-layer 0.2.0, merged 2026-09-23); released in 0.7.1. Follow-up fixes in #163 and #179 (open, admin-registry indentation).
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Admin layer: registry path option, relation pickers, enum selects, detail-link hook, packable tgz
 
@@ -90,7 +91,7 @@ Five changes, one per letter, splittable into separate PRs:
    `workspace:` protocol survives. If one does, rewrite it in the recipe before
    packing.
 
-## Files to touch
+## Areas
 
 `packages/nuxt_admin_layer/modules/admin.ts`,
 `packages/nuxt_admin_layer/nuxt.config.ts`,

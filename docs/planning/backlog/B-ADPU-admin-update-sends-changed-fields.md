@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-ADPU
+last_reviewed: 2026-10-05
 tags:
 - admin
 - nuxt
 - relations
 - http
-last_reviewed: '2026-10-05'
 ---
 
 # Send only the changed fields from the admin edit form

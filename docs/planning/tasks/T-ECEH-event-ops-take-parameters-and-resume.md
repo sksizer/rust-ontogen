@@ -1,19 +1,20 @@
 ---
 type: task
+schema_version: '9'
 id: T-ECEH
-schema_version: '3'
 state: closed/done
-created: '2026-09-28'
-last_reviewed: '2026-09-28'
-impact: high
-complexity: large
+created: 2026-09-28
+last_reviewed: 2026-09-28
+related:
+- T-G5N3-generated-subscriptions-resume-and-report-lag
 tags:
 - servers
 - events
 - sse
 - ipc
-related:
-- T-G5N3-generated-subscriptions-resume-and-report-lag
+impact: high
+complexity: large
+relevance_note: Driven by the dev monorepo's push-channel milestone (determined decision D-0050). The consumer bumps its pin once this and its client-side sibling release.
 completion_note: |
   Shipped in [#184](https://github.com/sksizer/rust-ontogen/pull/184). Event fns take params
   (sync or async, `Receiver<T>` or `Result<Receiver<T>, E>`); SSE writes `id:` from
@@ -21,7 +22,7 @@ completion_note: |
   frame; IPC has `<fn>_subscribe` / `<fn>_unsubscribe` over a per-subscriber `Channel`.
   Runtime support is in ontogen-core's `events` feature. Deviation: `start_event_forwarding`
   and the TS `onX` stay for the parameterless sync shape so existing consumers keep building.
-relevance_note: Driven by the dev monorepo's push-channel milestone (determined decision D-0050). The consumer bumps its pin once this and its client-side sibling release.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Event ops take parameters, carry a sequence, and report lag
 
@@ -112,7 +113,7 @@ pub fn vault_note_changes(state: &AppState, vault_id: String, kinds: Option<Vec<
    channel ends its task on the next send; unsubscribe ends it at once;
    `Last-Event-ID` reaches `resume`.
 
-## Files to touch
+## Areas
 
 - `src/servers/parse.rs`, `crates/ontogen-core/src/ir.rs`, `src/api/mod.rs`
 - `src/servers/generators/http.rs`, `src/servers/generators/ipc.rs`,

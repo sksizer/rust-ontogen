@@ -1,15 +1,20 @@
 ---
 type: task
+schema_version: '9'
 id: T-R3XO
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-19
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-6N9P-of-015-pr-6-delete-sidecar
+tags:
+- ontogen-ts
+- ts-pipeline
+- integration
 impact: high
 complexity: medium
 autonomy: supervised
-tags: [ontogen-ts, ts-pipeline, integration]
-related: [T-TS62-of-015-productionize-typescript-generation, T-6N9P-of-015-pr-6-delete-sidecar]
 completion_note: "Validation ran against Pumice 2026-05-19 (validate-ontogen-ts branch). Single EmitError variant surfaced: 4 UnresolvedReference panics on workspace-sibling pub-use re-exports. Backported pool_extra_roots via PR #67 (merge ce299d0). Re-run clean: zero errors, zero warnings, all four types emitted natively. Follow-up filed for field-type closure (Pumice's append_pumice_enum_aliases workaround) — separate task."
 ---
 # OF-015 PR 7 — Pumice integration validation
@@ -38,11 +43,13 @@ Two phases:
    - If category (b) or (c): record the recommendation; communicate to Pumice's maintainer.
    - Final state: `cargo build` on Pumice's branch succeeds with no `EmitError`s.
 
-## Files to touch
+## Areas
 
-- (Cross-repo) Pumice's working tree — temporary `Cargo.toml` path override + observation.
-- `crates/ontogen-ts/src/` — addendum commits for any gap-closing features (depends on which gaps surface).
-- `docs/planning/tasks/OF-015-pr-7-pumice-validation.md` — record the catalog and the reconciliation decisions in this task's body or in a sibling note.
+| Area | Note |
+|---|---|
+| `(Cross-repo) Pumice's working tree` | temporary `Cargo.toml` path override + observation. |
+| `crates/ontogen-ts/src/` | addendum commits for any gap-closing features (depends on which gaps surface). |
+| `docs/planning/tasks/OF-015-pr-7-pumice-validation.md` | record the catalog and the reconciliation decisions in this task's body or in a sibling note. |
 
 ## Acceptance criteria
 

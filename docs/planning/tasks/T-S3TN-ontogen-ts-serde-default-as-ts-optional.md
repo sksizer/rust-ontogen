@@ -1,18 +1,18 @@
 ---
 type: task
+schema_version: '9'
 id: T-S3TN
-schema_version: '3'
 state: closed/done
-created: '2026-05-23'
-impact: medium
-complexity: medium
+created: 2026-05-23
+last_reviewed: 2026-05-24
+related: []
 tags:
 - ontogen-ts
 - pumice-follow-up
 - serde-shape
-related: []
+impact: medium
+complexity: medium
 autonomy: supervised
-last_reviewed: '2026-05-24'
 completion_note: |
   Shipped via #75 (merge 5001844, 2026-05-24). PR was opened on
   feat/ontogen-ts-serde-default-optional rather than the
@@ -57,12 +57,12 @@ End state: `ProfileInput { name: String, #[serde(default)] auto_start_breaks: bo
 5. **Verify against iron-log.** No `#[serde(default)]` in iron-log's API shapes today; expect byte-identical generated TS.
 6. **Verify against Pumice.** Once landed and a new alpha tag is cut, sksizer/pumice#225 follow-up: revert the appropriate hand-written `ProfileInput` field annotations back to `?` and confirm the new generated shape matches.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `crates/ontogen-ts/src/` | modify | extend the field-attribute parser to recognize `#[serde(default)]` and `#[serde(default = "path")]`; thread the resulting flag into the field renderer so it emits a trailing `?` on the field name. |
-| `crates/ontogen-ts/tests/` | new | fixtures for each of the four shapes in Approach step 4. |
+| Area | Note |
+|---|---|
+| `crates/ontogen-ts/src/` | extend the field-attribute parser to recognize `#[serde(default)]` and `#[serde(default = "path")]`; thread the resulting flag into the field renderer so it emits a trailing `?` on the field name. |
+| `crates/ontogen-ts/tests/` | fixtures for each of the four shapes in Approach step 4. |
 
 ## Acceptance criteria
 

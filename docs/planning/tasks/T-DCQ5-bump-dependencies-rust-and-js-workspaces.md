@@ -1,19 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-DCQ5
-schema_version: '3'
 state: closed/wontdo
-created: '2026-05-20'
-impact: medium
-complexity: medium
+created: 2026-05-20
+last_reviewed: 2026-05-24
+related: []
 tags:
 - dependencies
 - maintenance
 - rust
 - node
 - pnpm
-related: []
-last_reviewed: '2026-05-24'
+impact: medium
+complexity: medium
 completion_note: |
   Dropped during /sdlc:orchestrate tick #1 cleanup. The task spec
   shipped with v2 migration placeholders in the Today table and
@@ -131,27 +131,26 @@ Each commit:
     major bumps taken, and per-project major bumps deferred (with the
     one-line reason — usually "breaking API change, scope creep").
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `Cargo.toml` | modify | root workspace deps (cruet, syn, quote, insta, tempfile). |
-| `Cargo.lock` | modify | regenerated. |
-| `crates/ontogen-core/Cargo.toml` | modify | crate deps. |
-| `crates/ontogen-macros/Cargo.toml` | modify | crate deps. |
-| `crates/ontogen-ts/Cargo.toml` | modify | crate deps. |
-| `examples/iron-log/src-tauri/Cargo.toml` | modify | Tauri/sea-orm/axum stack. |
-| `examples/iron-log/src-tauri/Cargo.lock` | modify | regenerated. |
-| `site/package.json` | modify | Astro/Starlight. |
-| `site/pnpm-lock.yaml` | new | regenerated (create if missing). |
-| `packages/admin-types/package.json` | modify | likely no-op (no deps), include for |
-| `packages/nuxt_admin_layer/package.json` | modify | Nuxt admin layer deps. |
-| `packages/nuxt_admin_layer/pnpm-lock.yaml` | modify | regenerated. |
-| `examples/iron-log/package.json` | modify | pnpm/lefthook/commitlint/release-it/tauri-cli. |
-| `examples/iron-log/pnpm-lock.yaml` | new | regenerated (create if missing). |
-| `examples/iron-log/src-nuxt/package.json` | modify | Nuxt frontend. |
-| `examples/iron-log/src-nuxt/pnpm-lock.yaml` | new | regenerated (create if missing). |
-
+| Area | Note |
+|---|---|
+| `Cargo.toml` | root workspace deps (cruet, syn, quote, insta, tempfile). |
+| `Cargo.lock` | regenerated. |
+| `crates/ontogen-core/Cargo.toml` | crate deps. |
+| `crates/ontogen-macros/Cargo.toml` | crate deps. |
+| `crates/ontogen-ts/Cargo.toml` | crate deps. |
+| `examples/iron-log/src-tauri/Cargo.toml` | Tauri/sea-orm/axum stack. |
+| `examples/iron-log/src-tauri/Cargo.lock` | regenerated. |
+| `site/package.json` | Astro/Starlight. |
+| `site/pnpm-lock.yaml` | regenerated (create if missing). |
+| `packages/admin-types/package.json` | likely no-op (no deps), include for |
+| `packages/nuxt_admin_layer/package.json` | Nuxt admin layer deps. |
+| `packages/nuxt_admin_layer/pnpm-lock.yaml` | regenerated. |
+| `examples/iron-log/package.json` | pnpm/lefthook/commitlint/release-it/tauri-cli. |
+| `examples/iron-log/pnpm-lock.yaml` | regenerated (create if missing). |
+| `examples/iron-log/src-nuxt/package.json` | Nuxt frontend. |
+| `examples/iron-log/src-nuxt/pnpm-lock.yaml` | regenerated (create if missing). |
 
 ## Acceptance criteria
 

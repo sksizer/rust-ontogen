@@ -1,15 +1,20 @@
 ---
 type: task
+schema_version: '9'
 id: T-RJED
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-19
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-DDRA-of-015-pr-4-emit-and-proc-macros
+tags:
+- ontogen-ts
+- ts-pipeline
+- gen_servers
 impact: high
 complexity: medium
-tags: [ontogen-ts, ts-pipeline, gen_servers]
-related: [T-TS62-of-015-productionize-typescript-generation, T-DDRA-of-015-pr-4-emit-and-proc-macros]
-completion_note: "Shipped in #64 (merge 06460b1, 2026-05-19). Commits ad41ab2 + 7195251 — gen_servers cutover to ontogen-ts covering AC-11."
+completion_note: 'Shipped in #64 (merge 06460b1, 2026-05-19). Commits ad41ab2 + 7195251 — gen_servers cutover to ontogen-ts covering AC-11.'
 ---
 # OF-015 PR 5 — Wire `ontogen-ts::emit` into `gen_servers` (functional cutover)
 
@@ -43,14 +48,16 @@ Three commits inside the worktree:
 
 Each commit builds clean and `just full-check` passes.
 
-## Files to touch
+## Areas
 
-- `Cargo.toml` (modify) — add `ontogen-ts` as a workspace-internal dependency of ontogen.
-- `src/servers/mod.rs` (modify) — replace `ts_sidecar::generate` call with `ontogen_ts::emit`; preserve the `ONTOGEN_TS_SIDECAR_INNER` guard and side-car helper fns for now (PR 6 deletes).
-- `src/servers/generators/ts_bindings.rs` (modify) — surface the long-tail handoff into ontogen-ts; root-name harvesting may live here or in `mod.rs`.
-- `src/servers/generators/ts_sidecar.rs` (UNTOUCHED) — kept in-tree but no longer called.
-- `examples/iron-log/src-nuxt/app/generated/types.ts` — regenerated content (the validation artifact; may need committing if the build emits it deterministically).
-- `tests/` (modify) — re-point any tests that exercised the side-car code path.
+| Area | Note |
+|---|---|
+| `Cargo.toml` | add `ontogen-ts` as a workspace-internal dependency of ontogen. |
+| `src/servers/mod.rs` | replace `ts_sidecar::generate` call with `ontogen_ts::emit`; preserve the `ONTOGEN_TS_SIDECAR_INNER` guard and side-car helper fns for now (PR 6 deletes). |
+| `src/servers/generators/ts_bindings.rs` | surface the long-tail handoff into ontogen-ts; root-name harvesting may live here or in `mod.rs`. |
+| `src/servers/generators/ts_sidecar.rs` | kept in-tree but no longer called. |
+| `examples/iron-log/src-nuxt/app/generated/types.ts` | regenerated content (the validation artifact; may need committing if the build emits it deterministically). |
+| `tests/` | re-point any tests that exercised the side-car code path. |
 
 ## Acceptance criteria
 

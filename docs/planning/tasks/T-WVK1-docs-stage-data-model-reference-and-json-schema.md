@@ -1,20 +1,21 @@
 ---
 type: task
+schema_version: '9'
 id: T-WVK1
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: medium
-complexity: medium
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-4ULS-schema-enums-labels-and-id-type
 tags:
 - docs
 - schema
 - open-format
-related:
-- T-4ULS-schema-enums-labels-and-id-type
+impact: medium
+complexity: medium
 completion_note: |
   Shipped via #161 (merged 2026-09-23, released in 0.7.1). The `docs` stage emits the per-entity data-model reference with a Mermaid ER diagram and JSON Schema files from the parsed schema; `EntityDef.doc` / `FieldDef.doc` carry the doc comments.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # A docs stage that emits the data-model reference and JSON Schema from the parsed schema
 
@@ -88,7 +89,7 @@ Schema files from the parsed schema.
    `comment_belongs_to_post_entity` fixture in `src/snapshots.rs`; a test that
    the emitted JSON parses and has `required` matching the non-optional fields.
 
-## Files to touch
+## Areas
 
 `crates/ontogen-core/src/model.rs`, `src/schema/parse.rs`, `src/docs/mod.rs`
 (new), `src/docs/markdown.rs` (new), `src/docs/json_schema.rs` (new),

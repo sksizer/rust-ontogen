@@ -1,19 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-19EM
-schema_version: '3'
 state: closed/done
-created: '2026-05-24'
-impact: medium
-complexity: medium
+created: 2026-05-24
+last_reviewed: 2026-05-25
+related: []
 tags:
 - breaking-change
 - http-method
 - ontogen-classifier
 - pumice-follow-up
-related: []
+impact: medium
+complexity: medium
 autonomy: supervised
-last_reviewed: '2026-05-25'
 completion_note: |
   Shipped via #80 (merge 614e226, 2026-05-25). Breaking-change flip of
   the zero-user-param classifier default from CustomGet to CustomPost,
@@ -82,14 +82,14 @@ This is a **breaking change** for any consumer relying on the current default. T
 7. **Re-verify against Pumice.** sksizer/pumice#225 follow-up: drop any `#[ontogen::post]` annotations that became redundant; the action-verb routes should now emit as POST by default.
 8. **Document the change** as breaking in the changelog and in the next alpha tag's release notes.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `src/servers/classify.rs` | modify | reverse the zero-param default; add `name_implies_read` helper with the known-read prefix allowlist. |
-| `tests/` | modify | update or migrate existing tests that pinned zero-param-defaults-to-GET. |
-| `CHANGELOG.md` | modify | note the breaking-change classifier flip under the next alpha tag's section. |
-| `site/src/content/docs/reference/` | modify | document the known-read prefix allowlist in the classifier reference. |
+| Area | Note |
+|---|---|
+| `src/servers/classify.rs` | reverse the zero-param default; add `name_implies_read` helper with the known-read prefix allowlist. |
+| `tests/` | update or migrate existing tests that pinned zero-param-defaults-to-GET. |
+| `CHANGELOG.md` | note the breaking-change classifier flip under the next alpha tag's section. |
+| `site/src/content/docs/reference/` | document the known-read prefix allowlist in the classifier reference. |
 
 ## Acceptance criteria
 

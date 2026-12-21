@@ -1,15 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-VNCV
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-19
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-ZYOJ-of-015-pr-1-scaffold-and-emission
+tags:
+- ontogen-ts
+- ts-pipeline
 impact: high
 complexity: medium
-tags: [ontogen-ts, ts-pipeline]
-related: [T-TS62-of-015-productionize-typescript-generation, T-ZYOJ-of-015-pr-1-scaffold-and-emission]
-completion_note: "Shipped in #61 (merge f85e8f0, 2026-05-19). Commits d7a6def + ff463fe + e38a9e1 — serde rename engine (rename_all + rename + skip) covering AC-4."
+completion_note: 'Shipped in #61 (merge f85e8f0, 2026-05-19). Commits d7a6def + ff463fe + e38a9e1 — serde rename engine (rename_all + rename + skip) covering AC-4.'
 ---
 # OF-015 PR 2 — Serde rename engine (rename_all + rename + skip)
 
@@ -52,15 +56,17 @@ Three commits inside the worktree:
 
 Each commit builds clean and `just full-check` passes.
 
-## Files to touch
+## Areas
 
-- `crates/ontogen-ts/src/rename.rs` (new) — case-transform engine.
-- `crates/ontogen-ts/src/attr.rs` (new) — serde attribute extraction.
-- `crates/ontogen-ts/src/emit.rs` (modify) — apply renames in struct/enum emission.
-- `crates/ontogen-ts/src/lib.rs` (modify) — register the new modules.
-- `crates/ontogen-ts/src/types.rs` (modify) — `RenameAll` may need extra derive(s) or impls.
-- `crates/ontogen-ts/Cargo.toml` (modify) — add `serde` + `serde_json` to `[dev-dependencies]`.
-- `crates/ontogen-ts/tests/rename_roundtrip.rs` (new) — property tests against `serde_json::to_string`.
+| Area | Note |
+|---|---|
+| `crates/ontogen-ts/src/rename.rs` | case-transform engine. |
+| `crates/ontogen-ts/src/attr.rs` | serde attribute extraction. |
+| `crates/ontogen-ts/src/emit.rs` | apply renames in struct/enum emission. |
+| `crates/ontogen-ts/src/lib.rs` | register the new modules. |
+| `crates/ontogen-ts/src/types.rs` | `RenameAll` may need extra derive(s) or impls. |
+| `crates/ontogen-ts/Cargo.toml` | add `serde` + `serde_json` to `[dev-dependencies]`. |
+| `crates/ontogen-ts/tests/rename_roundtrip.rs` | property tests against `serde_json::to_string`. |
 
 ## Acceptance criteria
 

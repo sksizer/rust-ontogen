@@ -1,15 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-DDRA
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-19
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-IF08-of-015-pr-3-collection-ordering-external-types
+tags:
+- ontogen-ts
+- ts-pipeline
 impact: high
 complexity: medium
-tags: [ontogen-ts, ts-pipeline]
-related: [T-TS62-of-015-productionize-typescript-generation, T-IF08-of-015-pr-3-collection-ordering-external-types]
-completion_note: "Shipped in #63 (merge ceb18d3, 2026-05-19). Commit 8e4d4e2 — top-level emit() composition + #[ontogen::ts_opaque] / #[ontogen::ts_name] covering AC-8/9/10."
+completion_note: 'Shipped in #63 (merge ceb18d3, 2026-05-19). Commit 8e4d4e2 — top-level emit() composition + #[ontogen::ts_opaque] / #[ontogen::ts_name] covering AC-8/9/10.'
 ---
 # OF-015 PR 4 — Top-level `emit()` composition + `#[ontogen::ts_opaque]` / `#[ontogen::ts_name]`
 
@@ -66,15 +70,17 @@ Three commits inside the worktree:
 
 Each commit builds clean and `just full-check` passes.
 
-## Files to touch
+## Areas
 
-- `crates/ontogen-macros/src/lib.rs` (modify) — add `ts_opaque` + `ts_name` attribute macros.
-- `crates/ontogen-macros/tests/ts_attrs.rs` (new) — `trybuild` compile-pass/fail tests for the new attrs.
-- `crates/ontogen-macros/Cargo.toml` (modify if needed) — `trybuild` to `[dev-dependencies]`.
-- `crates/ontogen-ts/src/attr.rs` (modify) — extract ontogen attrs alongside serde attrs.
-- `crates/ontogen-ts/src/lib.rs` (modify) — implement `emit` composition.
-- `crates/ontogen-ts/src/emit.rs` (modify) — wire ontogen-attrs handling (ts_opaque short-circuit, ts_name override).
-- `crates/ontogen-ts/tests/end_to_end.rs` (new) — synthetic-crate fixture test.
+| Area | Note |
+|---|---|
+| `crates/ontogen-macros/src/lib.rs` | add `ts_opaque` + `ts_name` attribute macros. |
+| `crates/ontogen-macros/tests/ts_attrs.rs` | `trybuild` compile-pass/fail tests for the new attrs. |
+| `crates/ontogen-macros/Cargo.toml` | `trybuild` to `[dev-dependencies]`. |
+| `crates/ontogen-ts/src/attr.rs` | extract ontogen attrs alongside serde attrs. |
+| `crates/ontogen-ts/src/lib.rs` | implement `emit` composition. |
+| `crates/ontogen-ts/src/emit.rs` | wire ontogen-attrs handling (ts_opaque short-circuit, ts_name override). |
+| `crates/ontogen-ts/tests/end_to_end.rs` | synthetic-crate fixture test. |
 
 ## Acceptance criteria
 

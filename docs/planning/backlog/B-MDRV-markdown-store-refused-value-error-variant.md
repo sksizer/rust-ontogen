@@ -1,12 +1,12 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-MDRV
+last_reviewed: 2026-10-04
 tags:
 - markdown
 - store
 - errors
-last_reviewed: '2026-10-04'
 ---
 
 # A dedicated `markdown_store::Error` variant for a value the store refuses

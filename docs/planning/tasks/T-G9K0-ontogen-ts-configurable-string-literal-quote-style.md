@@ -1,18 +1,18 @@
 ---
 type: task
+schema_version: '9'
 id: T-G9K0
-schema_version: '3'
 state: closed/done
-created: '2026-05-24'
-impact: low
-complexity: small
+created: 2026-05-24
+last_reviewed: 2026-05-24
+related: []
 tags:
 - emit-style
 - ontogen-ts
 - pumice-follow-up
-related: []
+impact: low
+complexity: small
 autonomy: supervised
-last_reviewed: '2026-05-24'
 completion_note: |
   Shipped via #79 (merge f652501, 2026-05-24). Added
   `EmitConfig::quote_style: QuoteStyle` (default `Single` preserves
@@ -76,14 +76,14 @@ End state: Pumice (sksizer/pumice#225 follow-up) can pass `quote_style: QuoteSty
 4. **Test fixtures.** Add a fixture pair: a struct emitted under `QuoteStyle::Single` and the same struct emitted under `QuoteStyle::Double`. Golden files verify byte-identical-except-quote behavior.
 5. **Document the knob** in the ontogen-ts API docs and in any `EmitConfig` reference page on the site.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `crates/ontogen-ts/src/lib.rs` | modify | add `QuoteStyle` enum, `quote_style: QuoteStyle` field on `EmitConfig` (default `Single`). |
-| `crates/ontogen-ts/src/` | modify | route every quoted-literal emit site through a `quote(config, s)` helper that dispatches on `quote_style`. |
-| `crates/ontogen-ts/tests/` | modify | add fixtures asserting both quote styles for at least one struct with a string-literal union; existing fixtures keep the current single-quoted shape. |
-| `site/src/content/docs/reference/` | modify | document `quote_style` in the ontogen-ts EmitConfig reference page. |
+| Area | Note |
+|---|---|
+| `crates/ontogen-ts/src/lib.rs` | add `QuoteStyle` enum, `quote_style: QuoteStyle` field on `EmitConfig` (default `Single`). |
+| `crates/ontogen-ts/src/` | route every quoted-literal emit site through a `quote(config, s)` helper that dispatches on `quote_style`. |
+| `crates/ontogen-ts/tests/` | add fixtures asserting both quote styles for at least one struct with a string-literal union; existing fixtures keep the current single-quoted shape. |
+| `site/src/content/docs/reference/` | document `quote_style` in the ontogen-ts EmitConfig reference page. |
 
 ## Acceptance criteria
 

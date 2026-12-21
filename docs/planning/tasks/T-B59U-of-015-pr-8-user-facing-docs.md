@@ -1,15 +1,21 @@
 ---
 type: task
+schema_version: '9'
 id: T-B59U
-schema_version: '2'
 state: closed/done
 created: 2026-05-19
 last_reviewed: 2026-05-20
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-R3XO-of-015-pr-7-pumice-validation
+tags:
+- ontogen-ts
+- ts-pipeline
+- docs
 impact: medium
 complexity: medium
-tags: [ontogen-ts, ts-pipeline, docs]
-related: [T-TS62-of-015-productionize-typescript-generation, T-R3XO-of-015-pr-7-pumice-validation]
 completion_note: "Shipped in #68 (merge 6c5e9c5, 2026-05-20). Three commits: stale sidecar comments + FallbackRecord backstop doc-rewrite (15664f9), README + cookbook strip (646aead), new typescript-bindings guide + client-generation rewrite (532a228). All 10 AC-16 ticks satisfied. FallbackRecord kept as defensive backstop (not deleted) — investigation showed it's reachable on hand-edits / stale builds / root-set drift, not pure dead code. walkthrough.md `// Type = specta` comment left alone — DTOs still derive specta::Type."
+definition_gap: "v2-to-v3 migration flagged ambiguous touchpoint row(s): row ``site/src/content/docs/guides/client-generation.mdx` (modify)` carries removal/rename language ('drop') — v3 kind cannot be inferred mechanically; row ``site/src/content/docs/cookbook/tauri-integration.mdx` (modify)` carries removal/rename language ('drop') — v3 kind cannot be inferred mechanically; row ``README.md` (modify)` carries removal/rename language ('drop') — v3 kind cannot be inferred mechanically; row ``src/servers/generators/mod.rs` (modify or unchanged depending on FallbackRecord decision)` carries removal/rename language ('delete') — v3 kind cannot be inferred mechanically"
 ---
 # OF-015 PR 8 — User-facing docs + residual sidecar cleanup
 
@@ -20,15 +26,19 @@ Write the end-to-end TypeScript-bindings guide OF-006 originally asked for, now 
 ## Today
 
 The site currently documents the side-car model:
-- `site/src/content/docs/guides/client-generation.mdx` carries an OF-019-grade `bindings_path` section describing the side-car mechanism (specta side-car + side-car write), plus an "Integration gotchas" section with three subsections: `default-run`, `.taurignore`, and the CI env-gate idiom.
-- `site/src/content/docs/cookbook/tauri-integration.mdx` carries a `.taurignore` step and a recipe `Cargo.toml` with `default-run = "iron-log"`.
-- `README.md`'s "Known Issues" list has a third bullet summarizing the side-car (added by OF-019).
+
+| Location | Role today |
+|---|---|
+| `site/src/content/docs/guides/client-generation.mdx` | carries an OF-019-grade `bindings_path` section describing the side-car mechanism (specta side-car + side-car write), plus an "Integration gotchas" section with three subsections: `default-run`, `.taurignore`, and the CI env-gate idiom. |
+| `site/src/content/docs/cookbook/tauri-integration.mdx` | carries a `.taurignore` step and a recipe `Cargo.toml` with `default-run = "iron-log"`. |
+| `README.md` | 's "Known Issues" list has a third bullet summarizing the side-car (added by OF-019). |
+| `src/servers/generators/ts_bindings.rs` lines 5 and 58 still describe the long-tail path as "handled separately by `ts_sidecar` via a generated specta binary" and "the specta side-car (option 3 half of the OF-014 hybrid)". The code no longer matches the prose | long-tail emission has moved to `ontogen-ts`. |
+| `src/servers/generators/mod.rs::FallbackRecord` is still defined and is still actively used by `src/servers/generators/ts_client.rs` and `src/servers/generators/transport.rs` (search for `FallbackRecord` to enumerate). `src/servers/mod.rs:332-340` drains the records and emits `cargo:warning` per occurrence. Per OF-015's hard-error decision the fallback path should be unreachable in the happy case (ontogen-ts is supposed to populate every type the transport references), but it is *not* obviously dead | the transport's "type not in `bindings.ts`" check is a defensive backstop against root-set / use-resolution misconfiguration. This needs a verify-before-delete pass, not a blind rip-out. |
+| `docs/walkthrough.md:555` | has a `// Type = specta` comment on a code example that no longer reflects the derive macro the project uses post-cutover. |
+
 - There is no end-to-end TypeScript-bindings guide. OF-006 originally requested one but it was blocked behind the side-car model.
 
 The codebase also carries residual sidecar references PR 6 didn't reach (PR 6's `completion_note` records the cleanup as partial):
-- `src/servers/generators/ts_bindings.rs` lines 5 and 58 still describe the long-tail path as "handled separately by `ts_sidecar` via a generated specta binary" and "the specta side-car (option 3 half of the OF-014 hybrid)". The code no longer matches the prose — long-tail emission has moved to `ontogen-ts`.
-- `src/servers/generators/mod.rs::FallbackRecord` is still defined and is still actively used by `src/servers/generators/ts_client.rs` and `src/servers/generators/transport.rs` (search for `FallbackRecord` to enumerate). `src/servers/mod.rs:332-340` drains the records and emits `cargo:warning` per occurrence. Per OF-015's hard-error decision the fallback path should be unreachable in the happy case (ontogen-ts is supposed to populate every type the transport references), but it is *not* obviously dead — the transport's "type not in `bindings.ts`" check is a defensive backstop against root-set / use-resolution misconfiguration. This needs a verify-before-delete pass, not a blind rip-out.
-- `docs/walkthrough.md:555` has a `// Type = specta` comment on a code example that no longer reflects the derive macro the project uses post-cutover.
 
 ## Approach
 
@@ -72,18 +82,20 @@ Four commits inside the worktree (or one focused PR if grouping reads better in 
 
 Each commit builds clean (`just full-check` covers Rust; verify any docs-site build command — e.g., `just site-build` or `npm run build` inside `site/` — still succeeds).
 
-## Files to touch
+## Areas
 
-- `site/src/content/docs/guides/typescript-bindings.mdx` (new) — end-to-end TS-bindings guide.
-- `site/src/content/docs/guides/client-generation.mdx` (modify) — rewrite `bindings_path`, drop "Integration gotchas".
-- `site/src/content/docs/cookbook/tauri-integration.mdx` (modify) — drop `.taurignore` + `default-run`; renumber steps.
-- `README.md` (modify) — drop the OF-019 "Known Issues" bullet.
-- `src/servers/generators/ts_bindings.rs` (modify) — rewrite stale module/fn header comments referencing `ts_sidecar` / "specta side-car".
-- `docs/walkthrough.md` (modify) — fix `// Type = specta` comment on the `CreateTaskInput` example.
-- `src/servers/generators/mod.rs` (modify or unchanged depending on FallbackRecord decision) — either delete `FallbackRecord` or rewrite its doc comment.
-- `src/servers/generators/ts_client.rs` (modify or unchanged) — same conditional.
-- `src/servers/generators/transport.rs` (modify or unchanged) — same conditional.
-- `src/servers/mod.rs` (modify or unchanged) — drain-loop removal if FallbackRecord is deleted.
+| Area | Note |
+|---|---|
+| `site/src/content/docs/guides/typescript-bindings.mdx` | end-to-end TS-bindings guide. |
+| `site/src/content/docs/guides/client-generation.mdx` | rewrite `bindings_path`, drop "Integration gotchas". |
+| `site/src/content/docs/cookbook/tauri-integration.mdx` | drop `.taurignore` + `default-run`; renumber steps. |
+| `README.md` | drop the OF-019 "Known Issues" bullet. |
+| `src/servers/generators/ts_bindings.rs` | rewrite stale module/fn header comments referencing `ts_sidecar` / "specta side-car". |
+| `docs/walkthrough.md` | fix `// Type = specta` comment on the `CreateTaskInput` example. |
+| `src/servers/generators/mod.rs` | either delete `FallbackRecord` or rewrite its doc comment. |
+| `src/servers/generators/ts_client.rs` | same conditional. |
+| `src/servers/generators/transport.rs` | same conditional. |
+| `src/servers/mod.rs` | drain-loop removal if FallbackRecord is deleted. |
 
 ## Acceptance criteria
 

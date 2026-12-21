@@ -1,21 +1,22 @@
 ---
 type: task
+schema_version: '9'
 id: T-L54A
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: high
-complexity: large
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-JC7H-pagination-declared-per-module
+- T-2E0D-pagination-pushdown-into-the-store
 tags:
 - servers
 - clients
 - surfaces
-related:
-- T-JC7H-pagination-declared-per-module
-- T-2E0D-pagination-pushdown-into-the-store
+impact: high
+complexity: large
 completion_note: |
   Shipped via #156 (merged 2026-09-21, released in 0.7.0). `ApiSurface` carries its own `api_dir`, store accessor and `paginated_modules`; same-named modules from several surfaces merge into the one Axum router, `ipc_handler()` and TS `Transport`.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # A second API surface with its own store accessor, merged into one transport
 
@@ -105,7 +106,7 @@ per-surface imports, no merge) and "merge" (same-name modules).
 7. Add the snapshot tests to `src/servers/tests.rs` and `src/clients/tests.rs`
    using `write_synthetic_api`. Run `just full-check`.
 
-## Files to touch
+## Areas
 
 `src/lib.rs`, `src/servers/config.rs`, `src/servers/parse.rs`,
 `src/servers/mod.rs`, `src/servers/generators/http.rs`,

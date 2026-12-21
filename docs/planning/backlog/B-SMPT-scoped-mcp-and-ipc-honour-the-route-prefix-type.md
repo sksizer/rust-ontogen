@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-SMPT
+last_reviewed: 2026-10-04
 tags:
 - servers
 - mcp
 - ipc
 - route-prefix
-last_reviewed: '2026-10-04'
 ---
 
 # Scoped MCP and IPC honour the route prefix type

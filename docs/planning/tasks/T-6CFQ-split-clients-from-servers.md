@@ -1,14 +1,13 @@
 ---
 type: task
+schema_version: '9'
 id: T-6CFQ
-schema_version: '2'
 state: closed/done
-created: '2026-05-19'
-last_reviewed: '2026-05-20'
-readiness_verified_at: '2026-05-20T04:25:53Z'
-impact: medium
-complexity: medium
-autonomy: supervised
+created: 2026-05-19
+last_reviewed: 2026-05-20
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-OEXM-of-022-richer-external-type-renderings
 tags:
 - architecture
 - refactor
@@ -16,9 +15,9 @@ tags:
 - servers
 - breaking-change
 - ts-pipeline
-related:
-- T-TS62-of-015-productionize-typescript-generation
-- T-OEXM-of-022-richer-external-type-renderings
+impact: medium
+complexity: medium
+autonomy: supervised
 completion_note: |
   Shipped via #69 (merge e9df71f, 2026-05-20). All 12 ACs verified —
   src/clients/ exists as a sibling module to src/servers/ with four
@@ -47,6 +46,7 @@ completion_note: |
   Pumice next: bump rust-ontogen git pin past this merge, then
   migrate src-tauri/Cargo.toml + build.rs to ClientsConfig in a
   coordinated PR (Pumice maintainer's normal cadence).
+definition_gap: "v2-to-v3 migration flagged ambiguous touchpoint row(s): row ``src/lib.rs`` carries removal/rename language ('remove') — v3 kind cannot be inferred mechanically; row ``src/servers/config.rs`` carries removal/rename language ('drop') — v3 kind cannot be inferred mechanically; row ``src/servers/mod.rs`` carries removal/rename language ('remove') — v3 kind cannot be inferred mechanically; row ``examples/iron-log/README.md:65-66`` carries removal/rename language ('drop') — v3 kind cannot be inferred mechanically | v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)"
 ---
 # Split client SDK generation out of the `servers` module
 
@@ -65,12 +65,14 @@ The `servers` module owns two distinct concerns:
 
 These share an upstream input (`ApiOutput` / the parsed `ApiModule` list) but produce outputs in different languages, for different runtime targets, with different review profiles. The current code conflates them at every level:
 
-- **Module layout (`src/servers/generators/`):** `http.rs` / `ipc.rs` / `mcp.rs` (server) sit alongside `ts_bindings.rs` / `ts_client.rs` / `transport.rs` / `admin.rs` (client).
-- **Config (`src/servers/config.rs`):** `GeneratorConfig::Server(ServerGenerator)` and `GeneratorConfig::Client(ClientGenerator)` are funneled through a single dispatch loop (`servers/mod.rs` around lines 320-360).
-- **Public API (`src/lib.rs`):** `gen_servers` generates both; `ServersConfig` carries client-only fields (`client_generators`, `ts_skip_commands`, `schema_entities`) that have nothing to do with servers.
-- **Pipeline (`src/pipeline.rs`):** only a `.servers(...)` stage exists; clients are reached transitively through `ServersConfig.client_generators`.
-- **Long-tail TS wiring (`servers/mod.rs` around lines 255-320):** the `ontogen-ts` AST walker step — conceptually 100% client-side — lives inside `generate_transport`.
-- **Docs (`docs/proposal.md`, `docs/walkthrough.md`, `site/src/content/docs/**`, `concepts/architecture.mdx`):** every reference to client generation has to re-explain that it lives "inside `gen_servers`".
+| Location | Role today |
+|---|---|
+| `**Module layout (`src/servers/generators/`):** `http.rs` / `ipc.rs` / `mcp.rs` (server) sit alongside `ts_bindings.rs` / `ts_client.rs` / `transport.rs` / `admin.rs` (client).` | <migrated from v2 — no role recorded> |
+| `**Config (`src/servers/config.rs`):** `GeneratorConfig::Server(ServerGenerator)` and `GeneratorConfig::Client(ClientGenerator)` are funneled through a single dispatch loop (`servers/mod.rs` around lines 320-360).` | <migrated from v2 — no role recorded> |
+| `**Public API (`src/lib.rs`):** `gen_servers` generates both; `ServersConfig` carries client-only fields (`client_generators`, `ts_skip_commands`, `schema_entities`) that have nothing to do with servers.` | <migrated from v2 — no role recorded> |
+| `**Pipeline (`src/pipeline.rs`):** only a `.servers(...)` stage exists; clients are reached transitively through `ServersConfig.client_generators`.` | <migrated from v2 — no role recorded> |
+| `**Long-tail TS wiring (`servers/mod.rs` around lines 255-320):** the `ontogen-ts` AST walker step` | conceptually 100% client-side — lives inside `generate_transport`. |
+| `**Docs (`docs/proposal.md`, `docs/walkthrough.md`, `site/src/content/docs/**`, `concepts/architecture.mdx`):** every reference to client generation has to re-explain that it lives "inside `gen_servers`".` | <migrated from v2 — no role recorded> |
 
 The smell is acknowledged in the source itself:
 
@@ -125,33 +127,35 @@ Per-user decision (2026-05-19): **breaking split, no compat shims.** Downstream 
 9. **Update** all `docs/` and `site/` pages that document `ServersConfig.client_generators` / `gen_servers`-emits-clients to point at the new surface.
 10. **Verify** with `just full-check` + a clean build of iron-log + a snapshot-output diff to confirm zero behaviour change.
 
-## Files to touch
+## Areas
 
 Files that move (use `git mv` to preserve history):
 
-- `src/servers/generators/ts_bindings.rs` → `src/clients/generators/ts_bindings.rs`
-- `src/servers/generators/ts_client.rs` → `src/clients/generators/ts_client.rs`
-- `src/servers/generators/transport.rs` → `src/clients/generators/transport.rs`
-- `src/servers/generators/admin.rs` → `src/clients/generators/admin.rs`
+| Location | Kind | Change |
+|---|---|---|
+| `src/servers/generators/ts_bindings.rs` | modify | → `src/clients/generators/ts_bindings.rs` |
+| `src/servers/generators/ts_client.rs` | modify | → `src/clients/generators/ts_client.rs` |
+| `src/servers/generators/transport.rs` | modify | → `src/clients/generators/transport.rs` |
+| `src/servers/generators/admin.rs` | modify | → `src/clients/generators/admin.rs` |
+| `src/lib.rs` | modify | add `pub mod clients;`; add `gen_clients(api, scan_dirs, &ClientsConfig) -> Result<(), CodegenError>`; remove client-only fields from `ServersConfig` (`client_generators`, `ts_skip_commands`, `schema_entities`); update the pipeline diagram in the module rustdoc; update the `gen_servers` rustdoc to drop the "also TS clients" line. |
+| `src/servers/config.rs` | modify | drop the `GeneratorConfig::Client` variant; rename to flat `ServerGenerator` list on `Config`; keep `ServerGenerator`. Delete `ClientGenerator` from this file (moves to `clients/config.rs`). |
+| `src/servers/mod.rs` | modify | remove the long-tail TS wiring (`written_bindings`, the `ontogen-ts` pool walk, `append_long_tail_to_bindings`, `rerun_if_changed_under`); narrow the dispatch loop to the three `ServerGenerator` variants; drop the `// Also includes client generators` header note. |
+| `src/clients/mod.rs` | new | own `gen_clients`, the dispatch loop for `HttpTs` / `HttpTauriIpcSplit` / `AdminRegistry`, the schema-known bindings emission, and the long-tail `ontogen-ts` integration. |
+| `src/clients/config.rs` | new | `ClientsConfig` (carries `api_dir`, `service_import_path`, `types_import_path`, `naming`, `client_generators`, `ts_skip_commands`, `schema_entities`, `rustfmt_edition`, `route_prefix`, `store_type`, `store_import`, `pagination`); `ClientGenerator` enum. |
+| `src/pipeline.rs` | new | add `.clients(ClientsConfig)` builder method and a `ClientsStage` struct; new stage runs after `servers` in `build()`; add `clients_scan_dirs(...)` setter mirroring `servers_scan_dirs`; the `Pipeline::servers(...)` doc loses the "client generators" mention. |
+| `src/snapshots.rs` / `src/servers/tests.rs` | new | relocate the client-side test cases to `src/clients/tests.rs` (new file). Snapshot files under `src/snapshots/` retain their names — they exercise the generated output, not the module path. |
+| `examples/iron-log/src-tauri/build.rs` | modify | split the single `ServersConfig` into a `ServersConfig` + `ClientsConfig`; update imports (`use ontogen::clients::{ClientGenerator, ...}`); chain `Pipeline::...servers(servers_config).clients(clients_config)`. |
+| `examples/iron-log/README.md:65-66` | modify | drop the "performed inline by `servers::generate_transport()`" wording. |
+| `site/src/content/docs/getting-started/your-first-entity.mdx`, `site/src/content/docs/guides/client-generation.mdx`, `site/src/content/docs/guides/server-transports.mdx`, `site/src/content/docs/cookbook/tauri-integration.mdx`, `site/src/content/docs/cookbook/mcp-integration.mdx`, `site/src/content/docs/concepts/architecture.mdx`, `site/src/content/docs/concepts/pipeline.mdx`, `site/src/content/docs/guides/api-layer.mdx` | modify | every page that says "client generators are configured through `ServersConfig.client_generators`" or "client generation runs inside `gen_servers`" needs to point at `ClientsConfig` / `gen_clients` / `Pipeline.clients(...)` instead. The "no separate `gen_clients` function" disclaimer in `guides/client-generation.mdx:33` (line drift since 2026-05-19) and similar copy elsewhere all go away. |
+| `site/src/content/docs/guides/typescript-bindings.mdx` | modify | likely needs no edits; it describes ontogen-ts in isolation. Spot-check. |
+| `docs/proposal.md`, `docs/walkthrough.md`, `docs/architecture/*`, `docs/crate-extraction.md` (one-line aside about `ServersConfig` referencing `servers::NamingConfig` and `RoutePrefix` | modify | `NamingConfig` likely belongs in a shared spot once both configs need it; see Open questions). |
+| `README.md` | modify | pipeline diagram in the top-level README. |
 
 Files that change:
 
-- `src/lib.rs` — add `pub mod clients;`; add `gen_clients(api, scan_dirs, &ClientsConfig) -> Result<(), CodegenError>`; remove client-only fields from `ServersConfig` (`client_generators`, `ts_skip_commands`, `schema_entities`); update the pipeline diagram in the module rustdoc; update the `gen_servers` rustdoc to drop the "also TS clients" line.
-- `src/servers/config.rs` — drop the `GeneratorConfig::Client` variant; rename to flat `ServerGenerator` list on `Config`; keep `ServerGenerator`. Delete `ClientGenerator` from this file (moves to `clients/config.rs`).
-- `src/servers/mod.rs` — remove the long-tail TS wiring (`written_bindings`, the `ontogen-ts` pool walk, `append_long_tail_to_bindings`, `rerun_if_changed_under`); narrow the dispatch loop to the three `ServerGenerator` variants; drop the `// Also includes client generators` header note.
-- `src/clients/mod.rs` (new) — own `gen_clients`, the dispatch loop for `HttpTs` / `HttpTauriIpcSplit` / `AdminRegistry`, the schema-known bindings emission, and the long-tail `ontogen-ts` integration.
-- `src/clients/config.rs` (new) — `ClientsConfig` (carries `api_dir`, `service_import_path`, `types_import_path`, `naming`, `client_generators`, `ts_skip_commands`, `schema_entities`, `rustfmt_edition`, `route_prefix`, `store_type`, `store_import`, `pagination`); `ClientGenerator` enum.
-- `src/pipeline.rs` — add `.clients(ClientsConfig)` builder method and a `ClientsStage` struct; new stage runs after `servers` in `build()`; add `clients_scan_dirs(...)` setter mirroring `servers_scan_dirs`; the `Pipeline::servers(...)` doc loses the "client generators" mention.
-- `src/snapshots.rs` / `src/servers/tests.rs` — relocate the client-side test cases to `src/clients/tests.rs` (new file). Snapshot files under `src/snapshots/` retain their names — they exercise the generated output, not the module path.
 
 Cross-references that need rewriting (mechanical):
 
-- `examples/iron-log/src-tauri/build.rs` — split the single `ServersConfig` into a `ServersConfig` + `ClientsConfig`; update imports (`use ontogen::clients::{ClientGenerator, ...}`); chain `Pipeline::...servers(servers_config).clients(clients_config)`.
-- `examples/iron-log/README.md:65-66` — drop the "performed inline by `servers::generate_transport()`" wording.
-- `site/src/content/docs/getting-started/your-first-entity.mdx`, `site/src/content/docs/guides/client-generation.mdx`, `site/src/content/docs/guides/server-transports.mdx`, `site/src/content/docs/cookbook/tauri-integration.mdx`, `site/src/content/docs/cookbook/mcp-integration.mdx`, `site/src/content/docs/concepts/architecture.mdx`, `site/src/content/docs/concepts/pipeline.mdx`, `site/src/content/docs/guides/api-layer.mdx` — every page that says "client generators are configured through `ServersConfig.client_generators`" or "client generation runs inside `gen_servers`" needs to point at `ClientsConfig` / `gen_clients` / `Pipeline.clients(...)` instead. The "no separate `gen_clients` function" disclaimer in `guides/client-generation.mdx:33` (line drift since 2026-05-19) and similar copy elsewhere all go away.
-- `site/src/content/docs/guides/typescript-bindings.mdx` (added in OF-015 PR 8 after this task was drafted) — likely needs no edits; it describes ontogen-ts in isolation. Spot-check.
-- `docs/proposal.md`, `docs/walkthrough.md`, `docs/architecture/*`, `docs/crate-extraction.md` (one-line aside about `ServersConfig` referencing `servers::NamingConfig` and `RoutePrefix` — `NamingConfig` likely belongs in a shared spot once both configs need it; see Open questions).
-- `README.md` — pipeline diagram in the top-level README.
 
 Pumice has the same `ServersConfig { client_generators: ... }` shape and will need a coordinated PR. Out of scope for this ticket (see Out of scope below) but mentioned in Open questions.
 

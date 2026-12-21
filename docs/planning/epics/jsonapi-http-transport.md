@@ -2,7 +2,7 @@
 type: epic
 schema_version: "1"
 id: E0004
-status: closed/done
+state: closed/done
 completion_note: "Phase 0 shipped in https://github.com/sksizer/rust-ontogen/pull/195; phase 1a in https://github.com/sksizer/rust-ontogen/pull/197 and https://github.com/sksizer/rust-ontogen/pull/198, with its follow-ups in https://github.com/sksizer/rust-ontogen/pull/199; phase 1b in https://github.com/sksizer/rust-ontogen/pull/200; phase 1c in https://github.com/sksizer/rust-ontogen/pull/201; phase 2 in https://github.com/sksizer/rust-ontogen/pull/202; phase 3a in https://github.com/sksizer/rust-ontogen/pull/203; phase 3b in https://github.com/sksizer/rust-ontogen/pull/205; phase 3c in https://github.com/sksizer/rust-ontogen/pull/206; phase 4 (docs and examples) in https://github.com/sksizer/rust-ontogen/pull/207."
 title: JSON:API as the generated HTTP wire format
 created: 2026-10-03

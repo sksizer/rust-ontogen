@@ -1,21 +1,22 @@
 ---
 type: task
+schema_version: '9'
 id: T-4ULS
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: medium
-complexity: medium
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-WVK1-docs-stage-data-model-reference-and-json-schema
+- T-59SE-admin-layer-registry-path-pickers-and-packaging
 tags:
 - schema
 - clients
 - admin
-related:
-- T-WVK1-docs-stage-data-model-reference-and-json-schema
-- T-59SE-admin-layer-registry-path-pickers-and-packaging
+impact: medium
+complexity: medium
 completion_note: |
   Shipped via #160 (merged 2026-09-21, released in 0.7.1). The parser reads enums declared beside entities; `enumValues`, readable labels and `idType` reach `admin-registry.ts`.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Enum variants, field labels and the id type reach the admin registry
 
@@ -87,7 +88,7 @@ from the id field.
    `enumValues: ['peer-reviewed', ...]`, a label override, and
    `idType: 'number'` for an `i64` id. Snapshot the registry.
 
-## Files to touch
+## Areas
 
 `crates/ontogen-core/src/model.rs`, `crates/ontogen-core/src/ir.rs`,
 `src/schema/parse.rs`, `src/schema/mod.rs`, `src/lib.rs`,

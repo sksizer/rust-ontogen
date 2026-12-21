@@ -1,12 +1,12 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-APSD
+last_reviewed: 2026-10-05
 tags:
 - api
 - pipeline
 - build
-last_reviewed: '2026-10-05'
 ---
 
 # `api_scan_dirs` does nothing in a pipeline that has transports

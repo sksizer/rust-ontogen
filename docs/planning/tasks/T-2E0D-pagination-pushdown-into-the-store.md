@@ -1,21 +1,22 @@
 ---
 type: task
+schema_version: '9'
 id: T-2E0D
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: medium
-complexity: medium
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-JC7H-pagination-declared-per-module
+- T-L54A-api-surfaces-with-own-store-accessor
 tags:
 - servers
 - store
 - pagination
-related:
-- T-JC7H-pagination-declared-per-module
-- T-L54A-api-surfaces-with-own-store-accessor
+impact: medium
+complexity: medium
 completion_note: |
   Shipped via #159 (merged 2026-09-21) and #166 (merged 2026-09-22), released in 0.7.0; #172 (2026-09-23, 0.7.1) extended it to filtered lists with a filter-aware count and #173 made the markdown count walk the directory. Follow-up: #178 (open) orders a paginated SQL list before taking its page.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Generated list handlers push limit and offset into the store
 
@@ -85,7 +86,7 @@ For a paginated module:
    unchanged. Snapshot in `src/snapshots.rs` for the new `count_<plural>` store
    method.
 
-## Files to touch
+## Areas
 
 `src/api/gen_crud.rs`, `src/api/mod.rs`, `src/store/backends/seaorm/gen_crud.rs`,
 `src/store/backends/markdown/gen_crud.rs`, `src/servers/classify.rs`,

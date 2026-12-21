@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-SQLT
+last_reviewed: 2026-10-04
 tags:
 - seaorm
 - sqlite
 - multi-engine
 - store
-last_reviewed: '2026-10-04'
 ---
 
 # Support Postgres and MySQL on the SeaORM backend

@@ -1,21 +1,22 @@
 ---
 type: task
+schema_version: '9'
 id: T-JC7H
-schema_version: '3'
 state: closed/done
-created: '2026-09-07'
-last_reviewed: '2026-10-03'
-impact: medium
-complexity: small
+created: 2026-09-07
+last_reviewed: 2026-10-03
+related:
+- T-L54A-api-surfaces-with-own-store-accessor
+- T-2E0D-pagination-pushdown-into-the-store
 tags:
 - servers
 - clients
 - pagination
-related:
-- T-L54A-api-surfaces-with-own-store-accessor
-- T-2E0D-pagination-pushdown-into-the-store
+impact: medium
+complexity: small
 completion_note: |
   Shipped folded into #156 (merged 2026-09-21, 0.7.0) as `ApiSurface::paginated_modules`; the admin registry marks only the named modules `paginated: true`.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Pagination declared per module, so the admin registry paginates only what needs it
 
@@ -86,7 +87,7 @@ modules keep the plain `Vec<T>` shape end to end.
    `paginated: false`; assert the marker form and the config form agree; assert
    the flagged-without-limits error.
 
-## Files to touch
+## Areas
 
 `src/lib.rs`, `src/servers/config.rs`, `src/servers/parse.rs`,
 `src/servers/mod.rs`, `src/servers/generators/http.rs`,

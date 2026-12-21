@@ -2,7 +2,7 @@
 type: epic
 schema_version: "1"
 id: E0002
-status: closed/done
+state: closed/done
 title: Markdown as a first-class store backend (ADR 0001)
 created: 2026-06-06
 last_reviewed: 2026-10-03

@@ -2,7 +2,7 @@
 type: epic
 schema_version: "1"
 id: E0001
-status: closed/done
+state: closed/done
 title: TypeScript bindings pipeline
 created: 2026-05-14
 last_reviewed: 2026-05-20

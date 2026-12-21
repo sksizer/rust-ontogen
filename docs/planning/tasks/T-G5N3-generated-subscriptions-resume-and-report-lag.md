@@ -1,25 +1,26 @@
 ---
 type: task
+schema_version: '9'
 id: T-G5N3
-schema_version: '3'
 state: closed/done
-created: '2026-09-28'
-last_reviewed: '2026-09-28'
-impact: high
-complexity: medium
+created: 2026-09-28
+last_reviewed: 2026-09-28
+related:
+- T-ECEH-event-ops-take-parameters-and-resume
 tags:
 - clients
 - events
 - typescript
-related:
-- T-ECEH-event-ops-take-parameters-and-resume
+impact: high
+complexity: medium
+relevance_note: Driven by the dev monorepo's push-channel milestone (determined decision D-0050). Ships in the same release as its server-side sibling.
 completion_note: |
   Shipped in [#185](https://github.com/sksizer/rust-ontogen/pull/185). Typed
   `subscribeX(args, handlers)` on the Transport interface and both transports, with
   onEvent/onLag/onOpen/onError. HTTP reconnects with capped exponential backoff and jitter,
   resuming from the last seen id; IPC uses a per-subscription Channel and unsubscribes by id.
   A vitest drives a generated fixture transport. Legacy `onX` stays for parameterless sync ops.
-relevance_note: Driven by the dev monorepo's push-channel milestone (determined decision D-0050). Ships in the same release as its server-side sibling.
+definition_gap: 'v6-to-v7 migration flagged ambiguous Files-to-touch section(s): Files to touch (renamed to Areas) was not a well-formed 3-column table — content preserved verbatim under the new heading; reshape into `| Area | Note |` by hand if desired (no longer required)'
 ---
 # Generated TS subscriptions resume and report lag
 
@@ -76,7 +77,7 @@ subscribeVaultNoteChanges(
 4. Regenerate the examples; add a vitest for the HTTP client against a fake
    `EventSource` (reconnect sends the last id; `lag` reaches `onLag`).
 
-## Files to touch
+## Areas
 
 - `src/clients/generators/transport.rs`
 - `examples/` generated TS output

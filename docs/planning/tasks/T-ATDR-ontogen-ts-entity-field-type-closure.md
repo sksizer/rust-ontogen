@@ -1,20 +1,20 @@
 ---
 type: task
+schema_version: '9'
 id: T-ATDR
-schema_version: '3'
 state: closed/done
-created: '2026-05-20'
-impact: medium
-complexity: medium
-autonomy: supervised
+created: 2026-05-20
+last_reviewed: 2026-05-23
+related:
+- T-TS62-of-015-productionize-typescript-generation
+- T-R3XO-of-015-pr-7-pumice-validation
 tags:
 - follow-up
 - ontogen-ts
 - ts-pipeline
-related:
-- T-TS62-of-015-productionize-typescript-generation
-- T-R3XO-of-015-pr-7-pumice-validation
-last_reviewed: '2026-05-23'
+impact: medium
+complexity: medium
+autonomy: supervised
 completion_note: |
   Shipped via #72 (merge 0f771c9, 2026-05-23). ACs 1/2/4 verified
   programmatically; AC-3 (Pumice cross-repo validation) deferred to
@@ -62,15 +62,14 @@ Behavior for iron-log: unchanged (iron-log doesn't have entity fields pointing a
 
 6. **Document.** Update `docs/planning/tasks/OF-015-pr-8-user-facing-docs.md` (or the typescript-bindings guide once PR 8 lands) to call out that entity field types are part of the root set, not just API surface types.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `src/clients/generators/ts_bindings.rs` | modify | extend `long_tail` (or add a sibling pass) to include the field-type closure of `EntityDef`s. |
-| `src/clients/mod.rs` | modify | confirm the field-type-derived names flow through to the existing `roots`/`pool` plumbing in `generate_clients` (line ~123). Likely no edit needed if `long_tail` returns the merged set. |
-| `tests/` | modify | add a fixture entity with a typed-enum field referencing a non-schema-known type and assert the emitted bindings include both the entity and the enum definition. |
-| `docs/planning/tasks/OF-015-pr-8-user-facing-docs.md` | new | once PR 8 ships, note this in the supported-subset section of the new TS-bindings guide. |
-
+| Area | Note |
+|---|---|
+| `src/clients/generators/ts_bindings.rs` | extend `long_tail` (or add a sibling pass) to include the field-type closure of `EntityDef`s. |
+| `src/clients/mod.rs` | confirm the field-type-derived names flow through to the existing `roots`/`pool` plumbing in `generate_clients` (line ~123). Likely no edit needed if `long_tail` returns the merged set. |
+| `tests/` | add a fixture entity with a typed-enum field referencing a non-schema-known type and assert the emitted bindings include both the entity and the enum definition. |
+| `docs/planning/tasks/OF-015-pr-8-user-facing-docs.md` | once PR 8 ships, note this in the supported-subset section of the new TS-bindings guide. |
 
 ## Acceptance criteria
 

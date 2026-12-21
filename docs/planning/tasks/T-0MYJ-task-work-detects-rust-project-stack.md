@@ -1,19 +1,19 @@
 ---
 type: task
+schema_version: '9'
 id: T-0MYJ
-schema_version: '3'
 state: closed/obsoleted
-created: '2026-05-20'
-impact: medium
-complexity: small
-last_reviewed: '2026-05-24'
+created: 2026-05-20
+last_reviewed: 2026-05-24
+related:
+- T-6CFQ-split-clients-from-servers
 tags:
 - rust
 - sdlc
 - task-work
 - tooling
-related:
-- T-6CFQ-split-clients-from-servers
+impact: medium
+complexity: small
 completion_note: |
   Shipped upstream same-day via plugin commit 6f4f674 (2026-05-20) "feat(task-work):
   make Step 4 worktree-init language-agnostic via sdlc.yaml". Step 4 of
@@ -73,12 +73,11 @@ bootstrap invocation:
 3. Document the detection rule inline so future maintainers know why the branch
    exists.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `plugin/skills/sdlc/task-work/SKILL.md` | modify | add stack-detection logic to Step 4 |
-
+| Area | Note |
+|---|---|
+| `plugin/skills/sdlc/task-work/SKILL.md` | add stack-detection logic to Step 4 |
 
 ## Acceptance criteria
 

@@ -1,17 +1,17 @@
 ---
 type: task
+schema_version: '9'
 id: T-09YP
-schema_version: '3'
 state: closed/done
-created: '2026-05-24'
-last_reviewed: '2026-05-25'
-impact: low
-complexity: small
+created: 2026-05-24
+last_reviewed: 2026-05-25
+related:
+- T-6929-ontogen-classifier-add-post-attribute-opt-in
 tags:
 - test-ergonomics
 - apifn
-related:
-- T-6929-ontogen-classifier-add-post-attribute-opt-in
+impact: low
+complexity: small
 completion_note: |
   Shipped via #81. Manual `impl Default` on `ApiFn` and `Param` in
   `src/servers/parse.rs` (derive failed because `syn::Type` has no
@@ -52,13 +52,13 @@ Adding a new field to `ApiFn` in `src/servers/parse.rs` requires updating ~18 st
 3. Keep `parse.rs`'s real construction site fully explicit — that path is the source of truth for what every field means, and it should remain unambiguous to readers.
 4. Run `just full-check` to confirm no test regressed.
 
-## Files to touch
+## Areas
 
-| Location | Kind | Change |
-|---|---|---|
-| `src/servers/parse.rs#ApiFn` | modify | add `#[derive(Default)]`. |
-| `src/servers/parse.rs#Param` | modify | add `#[derive(Default)]` if `syn::Type` cooperates. |
-| `src/servers/tests.rs` | modify | rewrite `ApiFn { ... }` fixtures to use `..Default::default()`. |
+| Area | Note |
+|---|---|
+| `src/servers/parse.rs#ApiFn` | add `#[derive(Default)]`. |
+| `src/servers/parse.rs#Param` | add `#[derive(Default)]` if `syn::Type` cooperates. |
+| `src/servers/tests.rs` | rewrite `ApiFn { ... }` fixtures to use `..Default::default()`. |
 
 ## Acceptance criteria
 

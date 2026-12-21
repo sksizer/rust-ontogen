@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-BGMN
+last_reviewed: 2026-10-04
 tags:
 - store
 - jsonapi
 - performance
 - include
-last_reviewed: '2026-10-04'
 ---
 
 # Fetch related resources in one store call, not one `get_by_id` per id

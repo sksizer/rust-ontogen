@@ -2,7 +2,7 @@
 type: epic
 schema_version: "1"
 id: E0005
-status: closed/done
+state: closed/done
 completion_note: "Phase 1 shipped in https://github.com/sksizer/rust-ontogen/pull/194; phases 2 and 3 (index files, provenance stamps, open_vault, docs) in https://github.com/sksizer/rust-ontogen/pull/196."
 title: OKF-conformant markdown vaults by default
 created: 2026-10-03
