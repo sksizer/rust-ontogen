@@ -1,11 +1,11 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-BNDR
+last_reviewed: 2026-10-04
 tags:
 - clients
 - generator
-last_reviewed: '2026-10-04'
 ---
 
 # Create a missing bindings directory instead of panicking

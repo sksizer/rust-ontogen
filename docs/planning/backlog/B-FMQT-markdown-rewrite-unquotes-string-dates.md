@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-FMQT
+last_reviewed: 2026-10-04
 tags:
 - markdown
 - frontmatter
 - okf
 - fidelity
-last_reviewed: '2026-10-04'
 ---
 
 # A markdown record rewrite unquotes string dates in its frontmatter
@@ -22,7 +22,7 @@ Against `examples/tasks-tracker` (verified at https://github.com/sksizer/rust-on
 ---
 type: Task
 title: Ship the emitter
-status: closed/done
+state: closed/delivered
 created: '2026-06-06'
 epic_id: '[[markdown-backend]]'
 tags:

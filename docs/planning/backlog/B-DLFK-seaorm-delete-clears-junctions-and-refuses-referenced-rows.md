@@ -1,14 +1,14 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-DLFK
+last_reviewed: 2026-10-04
 tags:
 - store
 - seaorm
 - relations
 - delete
 - parity
-last_reviewed: '2026-10-04'
 ---
 
 # A SeaORM delete clears its junction rows and refuses a still-referenced row with a typed error

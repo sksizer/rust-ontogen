@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-JSSQ
+last_reviewed: 2026-10-05
 tags:
 - seaorm
 - store
 - relations
 - multi-engine
-last_reviewed: '2026-10-05'
 ---
 
 # Generate the SeaORM junction sync and drop the consumer's `sync_junction`

@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-HMCY
+last_reviewed: 2026-10-05
 tags:
 - store
 - relations
 - has-many
 - parity
-last_reviewed: '2026-10-05'
 ---
 
 # Refuse ancestor cycles in self-referential has_many writes

@@ -1,13 +1,13 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-MDNR
+last_reviewed: 2026-10-05
 tags:
 - markdown
 - store
 - links
 - parity
-last_reviewed: '2026-10-05'
 ---
 
 # Nested markdown records are listed but not reachable by id

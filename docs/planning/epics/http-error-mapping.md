@@ -2,7 +2,7 @@
 type: epic
 schema_version: "1"
 id: E0003
-status: proposed
+state: proposed
 title: Consumer-controlled HTTP error responses
 created: 2026-08-16
 last_reviewed: 2026-08-16

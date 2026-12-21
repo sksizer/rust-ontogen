@@ -1,12 +1,12 @@
 ---
 type: backlog
-schema_version: '2'
+schema_version: '3'
 id: B-HTRP
+last_reviewed: 2026-10-04
 tags:
 - clients
 - http
 - route-prefix
-last_reviewed: '2026-10-04'
 ---
 
 # Support `route_prefix` in the `HttpTs` client

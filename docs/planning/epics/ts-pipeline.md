@@ -2,12 +2,12 @@
 type: epic
 schema_version: "1"
 id: E0001
-status: closed/done
+state: closed/done
 title: TypeScript bindings pipeline
 created: 2026-05-14
 last_reviewed: 2026-05-20
 tags: [ontogen-ts]
-completion_note: "Shipped end-to-end across 8 PRs + 1 follow-up backport between 2026-05-15 and 2026-05-20. The OF-014 specta side-car (recursive cargo invocation, source-tree pollution, watcher loops, CI disk pressure) is gone; long-tail TS emission flows through the ontogen-ts build-time AST walker. Member tasks: OF-015 PR 1-6 closed/done in the original sequence (#55, #62, #63, #64, #64, #65); PR 7 (Pumice validation, #67) closed/done with a single backport (pool_extra_roots for workspace-sibling type discovery); PR 8 (docs + residual cleanup, #68) closed/done covering the new typescript-bindings guide, client-generation rewrite, README + cookbook strip, FallbackRecord backstop documentation. One follow-up filed: [[2026-05-20-ontogen-ts-entity-field-type-closure]] — widens the long-tail root set to include schema-entity field types so consumers like Pumice can drop append-aliases workarounds. Out-of-scope items (OF-020 hierarchical TS, OF-021 user-defined generics, OF-022 richer external-type renderings, phase-2 shape-changing serde attrs) remain as their own tickets per the original scope."
+completion_note: "Shipped end-to-end across 8 PRs + 1 follow-up backport between 2026-05-15 and 2026-05-20. The OF-014 specta side-car (recursive cargo invocation, source-tree pollution, watcher loops, CI disk pressure) is gone; long-tail TS emission flows through the ontogen-ts build-time AST walker. Member tasks: OF-015 PR 1-6 closed/done in the original sequence (#55, #62, #63, #64, #64, #65); PR 7 (Pumice validation, #67) closed/done with a single backport (pool_extra_roots for workspace-sibling type discovery); PR 8 (docs + residual cleanup, #68) closed/done covering the new typescript-bindings guide, client-generation rewrite, README + cookbook strip, FallbackRecord backstop documentation. One follow-up filed: [[T-ATDR-ontogen-ts-entity-field-type-closure]] — widens the long-tail root set to include schema-entity field types so consumers like Pumice can drop append-aliases workarounds. Out-of-scope items (OF-020 hierarchical TS, OF-021 user-defined generics, OF-022 richer external-type renderings, phase-2 shape-changing serde attrs) remain as their own tickets per the original scope."
 ---
 # Epic — TypeScript bindings pipeline
 
